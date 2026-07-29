@@ -1,0 +1,13 @@
+const router = require('express').Router();
+const upload = require('../middleware/upload');
+const { requireAuth, requireRole } = require('../middleware/auth');
+const admin = require('../controllers/adminController');
+router.use(requireAuth, requireRole('admin'));
+router.get('/dashboard', admin.dashboard);
+router.get('/students', admin.listStudents);
+router.get('/subjects', admin.listSubjects);
+router.post('/subjects', admin.createSubject);
+router.post('/exams', upload.single('practicalPaper'), admin.createExam);
+router.post('/questions', admin.addQuestion);
+router.get('/results', admin.listResults);
+module.exports = router;
