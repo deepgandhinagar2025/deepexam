@@ -1,0 +1,3 @@
+import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+export default function Dashboard() { const { user } = useAuth(); return <div className="grid gap-4 md:grid-cols-3"><div className="rounded bg-white p-6 shadow"><h1 className="text-2xl font-bold">Welcome, {user?.name || 'Guest'}</h1><p className="mt-2 text-gray-600">Use DeepExam to manage and take online exams.</p></div><Link to="/exams" className="rounded bg-white p-6 shadow hover:ring-2 hover:ring-blue-600">Exam List</Link>{user?.role === 'admin' && <Link to="/admin" className="rounded bg-white p-6 shadow hover:ring-2 hover:ring-blue-600">Admin Dashboard</Link>}</div>; }

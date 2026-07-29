@@ -1,0 +1,3 @@
+import { useEffect, useState } from 'react';
+import api from '../services/api';
+export default function AdminDashboard() { const [stats, setStats] = useState({ students: 0, exams: 0, results: 0 }); useEffect(() => { api.get('/admin/dashboard').then(r => setStats(r.data)).catch(() => {}); }, []); return <div><h1 className="mb-4 text-2xl font-bold">Admin Dashboard</h1><div className="grid gap-4 md:grid-cols-3">{Object.entries(stats).map(([k,v]) => <div key={k} className="rounded bg-white p-6 shadow"><p className="text-gray-500 capitalize">{k}</p><p className="text-3xl font-bold text-blue-600">{v}</p></div>)}</div><p className="mt-6 rounded bg-white p-4 shadow">Use API endpoints to add subjects, exams, questions, upload practical papers, and review results.</p></div>; }
